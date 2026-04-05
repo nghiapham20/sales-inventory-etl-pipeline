@@ -1,0 +1,20 @@
+# SBT & Scala build files
+target/
+project/target/
+*.jar
+*.class
+
+# Hive / Spark logs
+metastore_db/
+derby.log
+logs/
+
+# IDE configurations
+.idea/
+*.iml
+.vscode/
+.bloop/
+.metals/
+
+# Docker/Data folders (Không push cục data nặng lên)
+warehouse/

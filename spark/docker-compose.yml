@@ -1,0 +1,33 @@
+# Khai báo sử dụng mạng hadoop_default đã có sẵn từ cụm Hadoop
+networks:
+  default:
+    name: hadoop_default
+    external: true
+
+services:
+  spark-master:
+    image: apache/spark:3.5.1
+    container_name: spark-master
+    user: root # Đặt quyền root để tránh lỗi permission khi đọc/ghi file từ máy host
+    ports:
+      - "8082:8080" # Giao diện WebUI của Master
+      - "7077:7077" # Cổng giao tiếp RPC nội bộ
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host spark-master
+    volumes:
+      - ./data:/opt/spark/data
+
+  spark-worker:
+    image: apache/spark:3.5.1
+    container_name: spark-worker
+    user: root
+    ports:
+      - "8081:8081" # Giao diện WebUI của Worker
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077
+    volumes:
+      - ./data:/opt/spark/data
+    depends_on:
+      - spark-master
