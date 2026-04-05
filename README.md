@@ -30,7 +30,7 @@ The final dataset is visualized through **Apache Superset dashboards**, enabling
 * Data is ingested into **HDFS Data Lake (`/datalake`)** in **Parquet format**
 
 **Tables:**
-
+* `users`
 * `orders`
 * `order_detail`
 * `products`
